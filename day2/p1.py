@@ -2,10 +2,24 @@ import time
 
 
 def main():
-    # inputs = standard_func.get_input_as_str('input.txt')
-    inputs = standard_func.get_input_as_str('test.txt')
+    inputs = standard_func.get_input_as_str('input.txt')
+    # inputs = standard_func.get_input_as_str('test.txt')
     
-    # Code goes here
+    program = inputs[0]
+    
+    waypoint_pattern = ['r', 'o', 'y', 'g', 'b', 'v']
+    distance = 0
+    curr_position = 'r'
+
+    for target in program:
+        prev_distance = distance
+
+        while target != curr_position or prev_distance == distance:
+            distance += 1
+            curr_position = waypoint_pattern[distance % 6]
+
+    print(distance)
+
 
 
 # Boilerplate code below
