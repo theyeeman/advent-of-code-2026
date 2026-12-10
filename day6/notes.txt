@@ -1,0 +1,1 @@
+for part 2, my thought process to solve the question is to start with light 1 and assume it is at position (0,0), find a small square with this light id, and i know that the 2nd light away in the cycle will be the opposite corner which will have coordinates (1,1)

@@ -1,0 +1,27 @@
+- we know that the minimum length of the instruction is 1 and the max length is the length of the barcode
+- maybe we can have a for loop from 1 to the length of barcode and we check if the iterator value can be used to create the barcode
+- the algorithm would be like "with an x length barcode, we can check the positions of the characters from 0 to x to see if the repeating characters are the same (or a ?). if we see that the repeating characters conflict, then it means that length does not work
+
+for example, with o??v???y, we see the following
+
+length of 1 not possible because there are 3 characters, so maybe actually we can start the forloop with the num of discting characters
+we start with length of 3 for instruction, and we break up the barcode as such
+
+o?? v?? ?y
+abc abc ab
+
+we see that length 3 does not work because position a has o and v which conflict
+
+try with length of 4
+
+o??v ???y
+abcd abcd
+
+we see that length 4 does not work because position d conflicts
+
+try with length of 5
+
+o??v? ??y
+abcde abc
+
+we see that there are no position conflicts, so length 5 works. we can stop looking now because we want the shortest instruction, so checking any longer instructions is not useful
